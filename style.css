@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+
+.dog-list {
+    /* background-color: aqua; */
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+}
+
+.dog-card {
+    background-color: rgb(255, 169, 49);
+    width: calc(100% / 6);
+    min-width: 350px;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    margin: 16px;
+    border-radius: 16px;
+    position: relative;
+    margin-top: 48px;
+}
+
+.dog-card:before {
+    content: '';
+    width: 100px;
+    height: 50px;
+    position: absolute;
+    left: 50%;
+    top: -50px;
+    transform: translate(-50%, 0);
+    background-color: rgb(255, 169, 49);
+    border-radius: 50px 50px 0 0;
+}
+.dog-card:after {
+    content: '';
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    left: 50%;
+    top: -40px;
+    transform: translate(-50%, 0);
+    background-color: rgb(255, 255, 255);
+    border-radius: 100%;
+}
+
+
+
+.dog__img-container {
+    width: 100%;
+}
+
+.dog__img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.dog__info {
+    width: auto;
+    margin: 16px ;
+}
+
+.dog__size {
+    align-items: center;
+}
+
+.dog__info--row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    line-height: 0px;
+}
+
+
+
+.text-border {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow:
+        -2px -2px 0 #000,
+        2px -2px 0 #000,
+        -2px 2px 0 #000,
+        2px 2px 0 #000,
+        -3px 0px 0 #000,
+        3px 0px 0 #000,
+        0px -3px 0 #000,
+        0px 3px 0 #000;
+}

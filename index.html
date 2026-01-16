@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog finder</title>
+    <script src="./index.js" defer></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <h1>Dog finder</h1>
+    <div class="dog__controls">
+        <div>
+            <button onclick="listBreeds()">Search dogs</button>
+        </div>
+        <div>
+            <label for="organize the list">Order List:</label>
+            <select name="cars" id="" onchange="sortDogList(event)">
+                <option value="">--Please choose an option--</option>
+                <option value="size-small-to-large">Size: Small to Large</option>
+                <option value="size-large-to-small">Size: Large to Small</option>
+            </select>
+        </div>
+    </div>
+    <div class="dog-list">
+        <div class="dog-card">
+            <div class="dog__img-container">
+                <img class="dog__img" src="https://cdn2.thedogapi.com/images/BJa4kxc4X_1280.jpg" alt="">
+            </div>
+            <h2 class="dog__info--name text-border">German shepard</h2>
+            <div class="dog__info">
+                <div class="dog__info--tag">
+                    <div class="dog__info--row">
+                        <h3>Height:</h3>
+                        <h3>11.3 inch</h3>
+                    </div>
+                    <div class="dog__info--row">
+                        <h3>Weigth:</h3>
+                        <h3>20 lbs</h3>
+                    </div>
+                    <div class="dog__info--row">
+                        <h3>Life Span:</h3>
+                        <h3>18 years</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

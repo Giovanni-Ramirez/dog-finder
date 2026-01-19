@@ -8,14 +8,18 @@
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <h1>Dog finder</h1>
-    <div class="dog__controls">
+    <div class="dog__controls--container">
+        <h1>Dog finder</h1>
         <div>
-            <button onclick="listBreeds()">Search dogs</button>
+            <button class="big_btn" onclick="listBreeds()">random 50 dogs 🔍</button>
         </div>
+        <form id="search__dog-form">
+            <input class="search-bar-value" type="text" >
+            <button>Search</button>
+        </form>
         <div>
-            <label for="organize the list">Order List:</label>
-            <select name="cars" id="" onchange="sortDogList(event)">
+            <label class="order__list-label" for="organize the list">Order List:</label>
+            <select class="order__list-selector" name="cars" id="" onchange="sortDogList(event)">
                 <option value="">--Please choose an option--</option>
                 <option value="size-small-to-large">Size: Small to Large</option>
                 <option value="size-large-to-small">Size: Large to Small</option>
@@ -27,7 +31,7 @@
             <div class="dog__img-container">
                 <img class="dog__img" src="https://cdn2.thedogapi.com/images/BJa4kxc4X_1280.jpg" alt="">
             </div>
-            <h2 class="dog__info--name text-border">German shepard</h2>
+            <h2 class="dog__info--name text-border">search for a Dog!</h2>
             <div class="dog__info">
                 <div class="dog__info--tag">
                     <div class="dog__info--row">

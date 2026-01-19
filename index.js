@@ -2,6 +2,7 @@ const dogURL = 'https://api.thedogapi.com/v1/breeds'
 const myApiKey = 'live_kEflUyQ1wWwGMCI48v8flGkgYTg9idM5SdLGCo6bhzCRfumeCV9jQbx5qOxjGDcc'
 
 const dogList = document.querySelector('.dog-list');
+
 let dogCurrentList = {};
 
 async function listBreeds() {
@@ -15,25 +16,42 @@ async function listBreeds() {
         const dogData = await response.json();
         const random50Dogs = dogData.sort(() => 0.5 - Math.random()).slice(0, 50);
         dogCurrentList = random50Dogs;
-        console.log(dogCurrentList);
         dogList.innerHTML = random50Dogs.map((dog) => postDogTags(dog)).join('');
-        // innerDogList(random50Dogs);
     } catch (error) {
         console.error('fetch error', error);
     }
 }
 
-function innerDogList(list) {
-    dogList.innerHTML = list.map((dog) => postDogTags(dog)).join('');
+const searchDogForm = document.querySelector('#search__dog-form');
+searchDogForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const dogValue = document.querySelector('.search-bar-value');
+    searchDogs(dogValue.value);
+})
+
+async function searchDogs(value) {
+    const searchDogUrl = `https://api.thedogapi.com/v1/breeds/search?q=${value}`
+    try {
+        const response = await fetch(searchDogUrl, {
+            method: 'GET',
+            headers: {
+                "x-api-key": myApiKey
+            }
+        });
+        const dogData = await response.json();
+        dogCurrentList = dogData;
+        dogList.innerHTML = dogCurrentList.map((dog) => postDogTags(dog)).join('');
+    } catch (error) {
+        console.error('fetch error', error);
+    }
 }
 
 
 function postDogTags(dog) {
+    const fallbackURL = 'https://i.pinimg.com/474x/8b/dd/31/8bdd31fc84a0ad96b5ad21e6ff0c2460.jpg';
     return `<div class="dog-card">
                 <div class="dog__img-container">
-                    <object class="dog__img" data="https://cdn2.thedogapi.com/images/${dog.reference_image_id}_1280.jpg" type=“image/jpeg”>
-                        <img class="dog__img" src="https://cdn2.thedogapi.com/images/${dog.reference_image_id}.jpg" alt="">
-                    </object>
+                    <img class="dog__img" src="${dog.image.url}" alt="${dog.name}" onerror="this.onerror=null;this.src='${fallbackURL}';"/>
                 </div>
                 <h2 class="dog__info--name text-border">${dog.name}</h2>
                 <div class="dog__info">
@@ -65,28 +83,5 @@ function sortDogList(event) {
     } else if (sortVal === 'size-large-to-small') {
         dogCurrentList.sort((a, b) => parseFloat(b.height.metric.replace(/\D/g, "").slice(-2)) - parseFloat(a.height.metric.replace(/\D/g, "").slice(-2)));
         dogList.innerHTML = dogCurrentList.map((dog) => postDogTags(dog)).join('');
-    }
-}
-
-// TESTING AREA
-const singleDogSearch = `https://api.thedogapi.com/v1/images/3`
-async function dogInfoFetch() {
-    try {
-        const response = await fetch(singleDogSearch, {
-            method: 'GET',
-            headers: {
-                "x-api-key": myApiKey
-            }
-        });
-        const dogData = await response.json();
-        console.log(dogData);
-        
-        // const random50Dogs = dogData.sort(() => 0.5 - Math.random()).slice(0, 50);
-        // dogCurrentList = random50Dogs;
-        // console.log(dogCurrentList);
-        // dogList.innerHTML = random50Dogs.map((dog) => postDogTags(dog)).join('');
-        // innerDogList(random50Dogs);
-    } catch (error) {
-        console.error('fetch error', error);
     }
 }
